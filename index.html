@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Łukasz Mendelewski - Software Developer & Data Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--gradient);
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.15;
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text .role {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .profile-card {
+            background: var(--dark-light);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            position: relative;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: var(--gradient);
+            border-radius: 26px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--light);
+        }
+
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--dark-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .skill-category h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .skill-category h3 i {
+            font-size: 1.25rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--dark);
+            transform: translateX(-7px);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--gray);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--dark-light);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-tech span {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .chart-card {
+            background: var(--dark-light);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Soft Skills */
+        .soft-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .soft-skill {
+            background: var(--dark-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s;
+        }
+
+        .soft-skill:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .soft-skill i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Education */
+        .education-card {
+            background: var(--dark-light);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .education-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .education-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-info p {
+            color: var(--gray);
+        }
+
+        .education-info .degree {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 1.25rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Interests */
+        .interests-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .interest-item {
+            background: var(--dark-light);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+        }
+
+        .interest-item:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .interest-item i {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">LM</div>
+        <ul class="nav-links">
+            <li><a href="#about">O mnie</a></li>
+            <li><a href="#skills">Umiejętności</a></li>
+            <li><a href="#experience">Doświadczenie</a></li>
+            <li><a href="#projects">Projekty</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Cześć, jestem <span>Łukasz Mendelewski</span></h1>
+                <p class="role">Software Developer & Data Engineer</p>
+                <p>Tworzę rozwiązania, które automatyzują procesy biznesowe i przekształcają dane w wartościowe informacje. Specjalizuję się w budowie systemów raportowych, integracji i narzędzi wspierających przedsiębiorstwa.</p>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number"><span class="counter" data-target="7">0</span>+</div>
+                        <div class="stat-label">Lat doświadczenia</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number"><span class="counter" data-target="200">0</span>+</div>
+                        <div class="stat-label">Raportów BI</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number"><span class="counter" data-target="10">0</span>+</div>
+                        <div class="stat-label">Technologii</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="profile-card">
+                    <h2 style="margin-bottom: 0.5rem;">Łukasz Mendelewski</h2>
+                    <p style="color: var(--gray); margin-bottom: 1.5rem;">Inżynier Informatyki</p>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Szamotuły, Polska</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>umendelewski@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+48 517 254 176</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>JDG (od 2018)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Moje <span>Umiejętności</span></h2>
+
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3><i class="fas fa-code"></i> Języki programowania</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+                    <span class="skill-tag"><i class="fas fa-hashtag"></i> C#</span>
+                    <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+                    <span class="skill-tag"><i class="fab fa-php"></i> PHP</span>
+                    <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+                    <span class="skill-tag"><i class="fas fa-file-code"></i> 1C Enterprise</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-database"></i> Bazy danych</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><i class="fas fa-server"></i> MS SQL</span>
+                    <span class="skill-tag"><i class="fas fa-elephant"></i> PostgreSQL</span>
+                    <span class="skill-tag"><i class="fas fa-database"></i> MySQL</span>
+                    <span class="skill-tag"><i class="fas fa-cube"></i> Pervasive</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-tools"></i> Narzędzia & DevOps</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><i class="fab fa-docker"></i> Docker</span>
+                    <span class="skill-tag"><i class="fab fa-git-alt"></i> Git</span>
+                    <span class="skill-tag"><i class="fab fa-linux"></i> Linux</span>
+                    <span class="skill-tag"><i class="fas fa-chart-line"></i> Grafana</span>
+                    <span class="skill-tag"><i class="fas fa-ship"></i> Portainer</span>
+                    <span class="skill-tag"><i class="fas fa-cogs"></i> CI/CD</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-chart-bar"></i> BI & Raportowanie</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><i class="fas fa-chart-pie"></i> Power BI</span>
+                    <span class="skill-tag"><i class="fas fa-file-excel"></i> SSRS</span>
+                    <span class="skill-tag"><i class="fas fa-table"></i> Chart.js</span>
+                    <span class="skill-tag"><i class="fas fa-file-excel"></i> VSTO Excel</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-plug"></i> API & Integracje</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><i class="fas fa-exchange-alt"></i> REST API</span>
+                    <span class="skill-tag"><i class="fas fa-project-diagram"></i> GraphQL</span>
+                    <span class="skill-tag"><i class="fas fa-spider"></i> Scrapy</span>
+                    <span class="skill-tag"><i class="fas fa-robot"></i> Selenium</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-shopping-cart"></i> E-commerce</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag"><i class="fas fa-store"></i> Odoo</span>
+                    <span class="skill-tag"><i class="fas fa-shopping-bag"></i> Prestashop</span>
+                    <span class="skill-tag"><i class="fas fa-cart-plus"></i> NopCommerce</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section>
+        <h2 class="section-title">Rozkład <span>kompetencji</span></h2>
+
+        <div class="chart-card" style="max-width: 500px; margin: 0 auto;">
+            <h3>Obszary działania</h3>
+            <canvas id="techChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+        <h2 class="section-title">Moja <span>ścieżka kariery</span></h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2018 - obecnie</div>
+                <div class="timeline-title">Software Developer / Data Engineer</div>
+                <div class="timeline-company">JDG - Działalność własna</div>
+                <div class="timeline-desc">
+                    Rozwój systemów sprzedażowych, budowa raportów BI, integracje systemowe, automatyzacja procesów biznesowych. Praca z technologiami: Python, C#, Docker, PostgreSQL, MS SQL, Power BI.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2017</div>
+                <div class="timeline-title">Junior Software Developer</div>
+                <div class="timeline-company">New Projecting Sp. z o.o.</div>
+                <div class="timeline-desc">
+                    Początki kariery programistycznej, nauka pracy w zespole, poznawanie procesów wytwarzania oprogramowania.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2011 - 2017</div>
+                <div class="timeline-title">Studia inżynierskie</div>
+                <div class="timeline-company">Wyższa Szkoła Zarządzania i Komunikacji</div>
+                <div class="timeline-desc">
+                    Kierunek: Informatyka | Specjalizacja: Zarządzanie i Administracja Bazami Danych | Tytuł: Inżynier
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Kluczowe <span>projekty</span></h2>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>System raportowania BI</h3>
+                <p>Budowa ponad 200 raportów dla systemów ERP (Symfonia, Verto). Wizualizacje danych logistycznych, sprzedażowych i księgowych.</p>
+                <div class="project-tech">
+                    <span>Power BI</span>
+                    <span>MS SQL</span>
+                    <span>PostgreSQL</span>
+                    <span>SSRS</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3>Systemy e-commerce</h3>
+                <p>Wdrożenie i rozwój platform sprzedażowych: Odoo, Prestashop, NopCommerce. Tworzenie dashboardów i automatyzacja procesów.</p>
+                <div class="project-tech">
+                    <span>Python</span>
+                    <span>PHP</span>
+                    <span>C#</span>
+                    <span>Chart.js</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Automatyzacja procesów</h3>
+                <p>System 1C Enterprise - automatyzacja generowania 250 tys. etykiet, integracje API, automatyczne powiadomienia i mailingi.</p>
+                <div class="project-tech">
+                    <span>1C Enterprise</span>
+                    <span>API</span>
+                    <span>Android</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3>Integracje i API</h3>
+                <p>Pobieranie danych z API REST, web scraping (Scrapy, Selenium), zarządzanie danymi produktowymi PIM przez GraphQL.</p>
+                <div class="project-tech">
+                    <span>Python</span>
+                    <span>REST API</span>
+                    <span>GraphQL</span>
+                    <span>Scrapy</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-wrench"></i>
+                </div>
+                <h3>System serwisowy</h3>
+                <p>Budowa systemu do napraw serwisowych. Automatyzacja procesu: przyjęcia, diagnostyka, kontakt z klientem, wydanie towaru.</p>
+                <div class="project-tech">
+                    <span>PHP</span>
+                    <span>Form Tools</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <h3>Narzędzia Excel VSTO</h3>
+                <p>Rozszerzenia Excel za pomocą wstążek VSTO, automatyzacja przelewów SEPA, generowanie XML/CSV dla integracji logistycznych.</p>
+                <div class="project-tech">
+                    <span>C#</span>
+                    <span>VSTO</span>
+                    <span>Java</span>
+                    <span>XML</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soft Skills -->
+    <section>
+        <h2 class="section-title">Cechy <span>osobowości</span></h2>
+
+        <div class="soft-skills">
+            <div class="soft-skill">
+                <i class="fas fa-book-reader"></i>
+                <span>Szybka nauka dokumentacji technicznej</span>
+            </div>
+            <div class="soft-skill">
+                <i class="fas fa-lightbulb"></i>
+                <span>Samodzielność w podejmowaniu decyzji</span>
+            </div>
+            <div class="soft-skill">
+                <i class="fas fa-search"></i>
+                <span>Wyszukiwanie rozwiązań problemów</span>
+            </div>
+            <div class="soft-skill">
+                <i class="fas fa-users"></i>
+                <span>Umiejętność pracy w zespole</span>
+            </div>
+            <div class="soft-skill">
+                <i class="fas fa-brain"></i>
+                <span>Wysokie zdolności analityczne</span>
+            </div>
+            <div class="soft-skill">
+                <i class="fas fa-comments"></i>
+                <span>Kontakt z klientem i wywiad wymagań</span>
+            </div>
+            <div class="soft-skill">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Prowadzenie szkoleń</span>
+            </div>
+            <div class="soft-skill">
+                <i class="fas fa-palette"></i>
+                <span>Kreatywność</span>
+            </div>
+        </div>
+
+        <div class="interests-grid">
+            <div class="interest-item">
+                <i class="fas fa-laptop-code"></i>
+                <span>Technologie IT</span>
+            </div>
+            <div class="interest-item">
+                <i class="fas fa-atom"></i>
+                <span>Fizyka, Chemia, Biologia</span>
+            </div>
+            <div class="interest-item">
+                <i class="fas fa-music"></i>
+                <span>Muzyka</span>
+            </div>
+            <div class="interest-item">
+                <i class="fas fa-microchip"></i>
+                <span>Elektronika</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+        <h2 class="section-title">Wykształcenie</h2>
+
+        <div class="education-card">
+            <div class="education-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="education-info">
+                <h3>Wyższa Szkoła Zarządzania i Komunikacji</h3>
+                <p class="degree">Inżynier Informatyki</p>
+                <p>Specjalizacja: Zarządzanie i Administracja Bazami Danych</p>
+                <p>2011 - 2017</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2 class="section-title">Skontaktuj się <span>ze mną</span></h2>
+
+            <div class="social-links">
+                <a href="mailto:umendelewski@gmail.com" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="tel:+48517254176" title="Telefon">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/%C5%82ukasz-mendelewski-2ab681120/" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/mendriu/Portfolio" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+
+            <p style="color: var(--gray);">Jestem otwarty na nowe wyzwania i poznawanie technologii takich jak AI, mikroserwisy, serwery API i frameworki.</p>
+            <p style="color: var(--gray); margin-top: 2rem;">&copy; 2026 Łukasz Mendelewski. Wszystkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('hero')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        observer.observe(document.querySelector('.hero'));
+
+        // Tech Distribution Chart
+        const techCtx = document.getElementById('techChart').getContext('2d');
+        new Chart(techCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Backend', 'Bazy danych', 'DevOps', 'BI/Raportowanie', 'Frontend', 'Integracje'],
+                datasets: [{
+                    data: [30, 25, 15, 15, 8, 7],
+                    backgroundColor: [
+                        '#6366f1',
+                        '#ec4899',
+                        '#06b6d4',
+                        '#10b981',
+                        '#f59e0b',
+                        '#8b5cf6'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#f1f5f9',
+                            padding: 20,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
